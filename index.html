@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211c4b">
+  <meta name="description" content="Explore festive and everyday fashion at Raj Mahal Dalsingsarai. Browse sarees, kurtas, shirts, denim and more.">
+  <title>Raj Mahal Dalsingsarai | Fashion for Every Occasion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #211c4b;
+      --gold: #d98b17;
+      --paper: #fbf8f2;
+      --muted: #657084;
+      --line: #e9e3d8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: #20243a;
+      background: var(--paper);
+      font: 16px/1.5 "DM Sans", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .announcement {
+      padding: .55rem 1rem;
+      color: #ffe3a2;
+      background: #111126;
+      text-align: center;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      color: white;
+      background: linear-gradient(115deg, #211c4b, #31286e 65%, #4b246e);
+      box-shadow: 0 8px 26px #211c4b24;
+    }
+    .header-inner, .nav-inner, main, footer {
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: inherit;
+      text-decoration: none;
+      min-width: max-content;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #fff9;
+      border-radius: 14px;
+      color: #211c4b;
+      background: linear-gradient(145deg, #ffe19a, #e6a530);
+      font-weight: 900;
+      box-shadow: 0 5px 16px #0e0b2c55;
+    }
+    .brand-name {
+      margin: 0;
+      font: 800 1.15rem/1.2 "Playfair Display", serif;
+    }
+    .brand-name span { color: #ffd47c; }
+    .brand-caption { margin: .2rem 0 0; color: #d3d0ed; font-size: .72rem; }
+    .search {
+      position: relative;
+      width: min(350px, 36vw);
+    }
+    .search input {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: .72rem 1rem .72rem 2.6rem;
+      color: #20243a;
+      background: white;
+      outline: 2px solid transparent;
+    }
+    .search input:focus { outline-color: #f3bd55; }
+    .search-icon { position: absolute; left: .9rem; top: .65rem; color: #788096; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(230px, .7fr);
+      gap: 2rem;
+      align-items: center;
+      margin: 2rem 0 2.4rem;
+      padding: clamp(2rem, 5vw, 4rem);
+      min-height: 350px;
+      border: 1px solid #e6d9bb;
+      border-radius: 28px;
+      color: white;
+      background:
+        radial-gradient(ellipse at 86% 16%, #89519d99, transparent 38%),
+        linear-gradient(120deg, #211c4b 0%, #342773 58%, #4b2667 100%);
+      box-shadow: 0 18px 42px #211c4b20;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .16;
+      background: repeating-linear-gradient(45deg, transparent 0 10px, #fff 11px 12px, transparent 13px 22px);
+      mask-image: linear-gradient(90deg, transparent, black);
+    }
+    .eyebrow {
+      display: inline-flex;
+      padding: .35rem .7rem;
+      border-radius: 99px;
+      color: #261b47;
+      background: #ffd47c;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: "Playfair Display", serif; }
+    .hero h1 {
+      max-width: 650px;
+      margin: 1rem 0 .75rem;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.04;
+      letter-spacing: -.035em;
+    }
+    .hero h1 span { color: #ffd47c; }
+    .hero-copy { max-width: 560px; margin: 0; color: #eeebfc; }
+    .hero-cta {
+      display: inline-block;
+      margin-top: 1.35rem;
+      padding: .8rem 1.1rem;
+      border-radius: 12px;
+      color: #211c4b;
+      background: #f6bf55;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 8px 18px #09071840;
+    }
+    .hero-cta:hover { background: #ffda84; }
+    .hero-art {
+      justify-self: end;
+      width: min(100%, 300px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ffffff44;
+      border-radius: 35% 35% 28px 28px;
+      background: #ffffff12;
+      box-shadow: inset 0 0 50px #ffffff12, 0 20px 30px #09071830;
+      font-size: clamp(5rem, 11vw, 8rem);
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 0 1rem;
+    }
+    .section-heading h2 { margin: 0; color: var(--ink); font-size: clamp(1.6rem, 4vw, 2rem); }
+    .section-heading p { margin: .3rem 0 0; color: var(--muted); font-size: .9rem; }
+    .categories {
+      display: flex;
+      gap: .55rem;
+      overflow-x: auto;
+      padding: .25rem .1rem .8rem;
+      scrollbar-width: thin;
+    }
+    .category {
+      flex: 0 0 auto;
+      padding: .55rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: #465069;
+      background: white;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .category:hover, .category[aria-pressed="true"] {
+      border-color: var(--ink);
+      color: white;
+      background: var(--ink);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      padding: .5rem 0 3rem;
+    }
+    .product {
+      overflow: hidden;
+      border: 1px solid #e9e3d8;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 6px 18px #211c4b0d;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .product:hover { transform: translateY(-4px); box-shadow: 0 14px 28px #211c4b18; }
+    .product-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 4.7;
+      object-fit: cover;
+      background: linear-gradient(145deg, #ece8f2, #f8ead2);
+    }
+    .product-info { padding: .9rem; }
+    .product-category {
+      margin: 0 0 .3rem;
+      color: #72579b;
+      font-size: .69rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .product h3 {
+      margin: 0;
+      color: #24233e;
+      font: 700 1rem/1.35 "DM Sans", sans-serif;
+    }
+    .product-brand { margin: .3rem 0 .7rem; color: var(--muted); font-size: .78rem; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .price { color: var(--ink); font-size: 1.08rem; font-weight: 800; }
+    .details-button {
+      border: 0;
+      border-radius: 9px;
+      padding: .48rem .7rem;
+      color: var(--ink);
+      background: #f4eddf;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+    .details-button:hover { background: #ebd9b8; }
+    .empty {
+      grid-column: 1 / -1;
+      padding: 3rem 1rem;
+      border: 1px dashed #d9d2c5;
+      border-radius: 16px;
+      color: var(--muted);
+      background: white;
+      text-align: center;
+    }
+    .notice {
+      margin: 0 0 3rem;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid #ead7ac;
+      border-radius: 16px;
+      color: #54431f;
+      background: #fff8e9;
+      font-size: .88rem;
+    }
+    footer {
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: #0c0b1dbd;
+    }
+    .dialog-backdrop[hidden] { display: none; }
+    .dialog {
+      position: relative;
+      width: min(520px, 100%);
+      max-height: min(85vh, 700px);
+      overflow: auto;
+      padding: 1.4rem;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 20px 70px #0005;
+    }
+    .dialog-close {
+      position: absolute;
+      top: .8rem;
+      right: .8rem;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--ink);
+      background: #f0eef5;
+      font-size: 1.2rem;
+    }
+    .dialog img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #f2edf5;
+    }
+    .dialog h2 { margin: 1rem 2.5rem .3rem 0; color: var(--ink); }
+    .dialog p { color: #535b6e; }
+    .dialog .dialog-price { color: var(--ink); font-size: 1.2rem; font-weight: 800; }
+    @media (max-width: 820px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { grid-template-columns: 1fr 220px; gap: 1.2rem; }
+    }
+    @media (max-width: 620px) {
+      .header-inner { min-height: 68px; flex-wrap: wrap; padding: .65rem 0; gap: .65rem; }
+      .brand-mark { width: 39px; height: 39px; }
+      .brand-name { font-size: 1rem; }
+      .search { order: 2; width: 100%; }
+      .hero { grid-template-columns: 1fr; min-height: unset; margin: 1.2rem 0 2rem; padding: 1.6rem; }
+      .hero-art { display: none; }
+      .hero h1 { font-size: clamp(2.3rem, 12vw, 3.5rem); }
+      .section-heading { align-items: start; flex-direction: column; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+      .product-info { padding: .7rem; }
+      .product h3 { font-size: .9rem; }
+      .product-bottom { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Raj Mahal Dalsingsarai · Festive &amp; Everyday Styles</div>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Raj Mahal Dalsingsarai home">
+        <span class="brand-mark" aria-hidden="true">RM</span>
+        <span>
+          <span class="brand-name">Raj Mahal <span>Dalsingsarai</span></span>
+          <span class="brand-caption">Fashion for every occasion</span>
+        </span>
+      </a>
+      <label class="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search styles, brands or fabric" autocomplete="off" aria-label="Search products">
+      </label>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">A little everyday, a little extraordinary</span>
+        <h1 id="hero-title">Find your next <span>favourite</span>.</h1>
+        <p class="hero-copy">Explore festive favourites and everyday fashion from Raj Mahal Dalsingsarai — from timeless ethnic wear to easy, comfortable essentials.</p>
+        <a class="hero-cta" href="#collection">Explore the collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">✦</div>
+    </section>
+
+    <section id="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="collection-title">Explore the collection</h2>
+          <p>Browse a selection of styles and discover what suits you.</p>
+        </div>
+        <span id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="categories" id="categories" aria-label="Filter by category"></div>
+      <div class="product-grid" id="products"></div>
+    </section>
+
+    <p class="notice"><strong>Please note:</strong> This is a browse-only catalogue. The listed products and prices are sample details; availability and current pricing should be confirmed directly with the store. Online checkout, customer accounts, payments, order tracking, and seller tools are not enabled.</p>
+  </main>
+  <footer>
+    <strong>Raj Mahal Dalsingsarai</strong> · Fashion for every occasion<br>
+    Browse-only website · No customer information or payment details are collected here.
+  </footer>
+  <div class="dialog-backdrop" id="dialog-backdrop" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" aria-label="Close product details">×</button>
+      <img id="dialog-image" alt="">
+      <p class="product-category" id="dialog-category"></p>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-brand"></p>
+      <p class="dialog-price" id="dialog-price"></p>
+      <p id="dialog-description"></p>
+    </section>
+  </div>
+  <script>
+    const products = [
+      { name: "Royal Oxford Cotton Shirt", brand: "Raj Mahal Signature", category: "Men's Shirts", price: 699, fabric: "100% Cotton", description: "A versatile cotton shirt for festive gatherings and everyday wear.", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80" },
+      { name: "Banarasi Zari Silk Saree", brand: "Kashi Kala Weaves", category: "Women's Sarees", price: 1499, fabric: "Banarasi Silk", description: "A festive saree inspired by classic Banarasi weaving.", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80" },
+      { name: "Stretch Dark Indigo Jeans", brand: "Denim Craft India", category: "Men's Jeans", price: 899, fabric: "Cotton blend", description: "Classic dark denim with a comfortable everyday fit.", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80" },
+      { name: "Chikankari Anarkali Suit", brand: "Noor-e-Awadh", category: "Women's Kurtis", price: 799, fabric: "Georgette", description: "A graceful Anarkali-inspired style with delicate detailing.", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80" },
+      { name: "Festive Jacquard Kurta Set", brand: "Raj Mahal Royal", category: "Men's Ethnic Wear", price: 1199, fabric: "Silk Jacquard", description: "A celebratory kurta set for weddings and special occasions.", image: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=700&q=80" },
+      { name: "Kids Festive Kurta Combo", brand: "Little Nawabs", category: "Kids Wear", price: 549, fabric: "Cotton blend", description: "A comfortable festive outfit for the little ones.", image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80" }
+    ];
+    const categories = ["All styles", ...new Set(products.map(product => product.category))];
+    let activeCategory = "All styles";
+    const categoriesElement = document.querySelector("#categories");
+    const productsElement = document.querySelector("#products");
+    const searchElement = document.querySelector("#search");
+    const backdrop = document.querySelector("#dialog-backdrop");
+
+    function renderCategories() {
+      categoriesElement.replaceChildren();
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.className = "category";
+        button.type = "button";
+        button.textContent = category;
+        button.setAttribute("aria-pressed", String(category === activeCategory));
+        button.addEventListener("click", () => {
+          activeCategory = category;
+          renderCategories();
+          renderProducts();
+        });
+        categoriesElement.append(button);
+      });
+    }
+
+    function openDetails(product) {
+      document.querySelector("#dialog-image").src = product.image;
+      document.querySelector("#dialog-image").alt = product.name;
+      document.querySelector("#dialog-category").textContent = product.category;
+      document.querySelector("#dialog-title").textContent = product.name;
+      document.querySelector("#dialog-brand").textContent = `${product.brand} · ${product.fabric}`;
+      document.querySelector("#dialog-price").textContent = `Sample price: ₹${product.price.toLocaleString("en-IN")}`;
+      document.querySelector("#dialog-description").textContent = product.description;
+      backdrop.hidden = false;
+      document.querySelector("#dialog-close").focus();
+    }
+
+    function renderProducts() {
+      const query = searchElement.value.trim().toLocaleLowerCase();
+      const matches = products.filter(product => {
+        const categoryMatches = activeCategory === "All styles" || product.category === activeCategory;
+        const searchMatches = `${product.name} ${product.brand} ${product.category} ${product.fabric}`.toLocaleLowerCase().includes(query);
+        return categoryMatches && searchMatches;
+      });
+      productsElement.replaceChildren();
+      document.querySelector("#result-count").textContent = `${matches.length} styles`;
+      if (!matches.length) {
+        const message = document.createElement("p");
+        message.className = "empty";
+        message.textContent = "No styles match that search. Try another word or category.";
+        productsElement.append(message);
+        return;
+      }
+      matches.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product";
+        const image = document.createElement("img");
+        image.className = "product-image";
+        image.src = product.image;
+        image.alt = product.name;
+        image.loading = "lazy";
+        image.referrerPolicy = "no-referrer";
+        const info = document.createElement("div");
+        info.className = "product-info";
+        const category = document.createElement("p");
+        category.className = "product-category";
+        category.textContent = product.category;
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+        const brand = document.createElement("p");
+        brand.className = "product-brand";
+        brand.textContent = product.brand;
+        const bottom = document.createElement("div");
+        bottom.className = "product-bottom";
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = `₹${product.price.toLocaleString("en-IN")}`;
+        const button = document.createElement("button");
+        button.className = "details-button";
+        button.type = "button";
+        button.textContent = "View details";
+        button.addEventListener("click", () => openDetails(product));
+        bottom.append(price, button);
+        info.append(category, title, brand, bottom);
+        card.append(image, info);
+        productsElement.append(card);
+      });
+    }
+
+    document.querySelector("#dialog-close").addEventListener("click", () => { backdrop.hidden = true; });
+    backdrop.addEventListener("click", event => { if (event.target === backdrop) backdrop.hidden = true; });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") backdrop.hidden = true; });
+    searchElement.addEventListener("input", renderProducts);
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>
