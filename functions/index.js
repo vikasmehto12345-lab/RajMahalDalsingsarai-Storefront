@@ -72,6 +72,10 @@ function requireUser(request) {
 }
 
 async function requireAdmin(uid) {
+  const account = await admin.auth().getUser(uid);
+  if (!account.emailVerified) {
+    throw new HttpsError("failed-precondition", "Verify the owner email before using seller tools.");
+  }
   const snapshot = await adminUidsRef.child(uid).get();
   if (snapshot.val() !== true) {
     throw new HttpsError("permission-denied", "Seller access is not enabled for this account.");
@@ -97,7 +101,7 @@ function validProductId(id) {
 exports.getMyRole = onCall(async (request) => {
   const user = requireUser(request);
   const adminSnapshot = await adminUidsRef.child(user.uid).get();
-  return {isAdmin: adminSnapshot.val() === true};
+  return {isAdmin: adminSnapshot.val() === true && user.token.email_verified === true};
 });
 
 exports.seedCatalog = onCall(async (request) => {

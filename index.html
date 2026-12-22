@@ -36,6 +36,12 @@
     .list{display:grid;gap:.65rem}.list-item{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:#fff}.list-item p{margin:.12rem 0;color:var(--muted);font-size:.78rem}.status{display:inline-block;padding:.22rem .55rem;border-radius:99px;color:#664b14;background:#fff0c8;font-size:.68rem;font-weight:800;text-transform:uppercase}
     .modal-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1rem;background:#0c0b1dbd}.modal-backdrop[hidden]{display:none}.modal{position:relative;width:min(520px,100%);max-height:90vh;overflow:auto;padding:1.35rem;border-radius:20px;background:white;box-shadow:0 20px 70px #0005}.modal-close{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border:0;border-radius:50%;background:#efedf5;color:var(--ink);font-size:1.2rem}.modal h2{margin:.15rem 2rem 1rem 0;color:var(--ink)}.modal img{width:100%;max-height:280px;object-fit:cover;border-radius:12px}
     .toast{position:fixed;right:1rem;bottom:1rem;z-index:40;max-width:min(420px,calc(100% - 2rem));padding:.85rem 1rem;border-radius:11px;color:white;background:var(--ink);box-shadow:0 8px 22px #0003}.toast.error{background:var(--red)}.toast[hidden]{display:none}
+    .hero{perspective:1200px;transform-style:preserve-3d;animation:hero-enter .7s cubic-bezier(.2,.7,.25,1) both}.hero>div:first-child{transform:translateZ(24px)}.hero-art{position:relative;transform-style:preserve-3d;animation:float-art 5s ease-in-out infinite}.hero-art::before{content:"";position:absolute;inset:12%;border:1px solid #fff5;border-radius:inherit;transform:translateZ(-18px) rotate(12deg);box-shadow:0 0 42px #f6bf5533}.card{transform-style:preserve-3d;transition:transform .28s cubic-bezier(.2,.7,.25,1),box-shadow .28s ease;animation:card-enter .45s both}.card:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-6px);box-shadow:0 20px 36px #211c4b26}.card img{transition:transform .35s ease;transform:translateZ(10px)}.card:hover img{transform:translateZ(24px) scale(1.025)}.card-content{position:relative;transform:translateZ(8px)}.button,.small-button,.chip{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}.button:hover,.small-button:hover{transform:translateY(-2px)}.modal{animation:modal-enter .22s ease-out both}
+    @keyframes hero-enter{from{opacity:0;transform:perspective(1200px) rotateX(5deg) translateY(20px)}to{opacity:1;transform:perspective(1200px) rotateX(0) translateY(0)}}
+    @keyframes card-enter{from{opacity:0;transform:translateY(14px) rotateX(3deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+    @keyframes float-art{0%,100%{transform:translateY(0) rotateY(-5deg) rotateX(2deg)}50%{transform:translateY(-10px) rotateY(5deg) rotateX(-2deg)}}
+    @keyframes modal-enter{from{opacity:0;transform:perspective(800px) rotateX(7deg) scale(.97)}to{opacity:1;transform:perspective(800px) rotateX(0) scale(1)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
     footer{padding:1.5rem 0 2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
     [hidden]{display:none!important}
     @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -83,6 +89,7 @@
 
     <section id="customer-view" class="panel" hidden>
       <div class="section-heading"><div><h2>Your account</h2><p id="customer-email"></p></div><button class="button dark" id="logout-button">Log out</button></div>
+      <div id="verification-banner" class="notice" hidden><strong>Email verification required.</strong> Verify your email before placing an order. <button class="small-button" id="resend-verification" type="button">Resend verification email</button> <button class="small-button" id="check-verification" type="button">I've verified—check again</button></div>
       <div class="tabs"><button class="tab active" data-customer-tab="orders">Orders</button><button class="tab" data-customer-tab="profile">Delivery profile</button></div>
       <div id="customer-orders"></div>
       <form id="profile-form" hidden>
@@ -185,8 +192,9 @@
       }));
       const grid = $("#products"); grid.replaceChildren();
       if (!products.length) { const msg = document.createElement("p"); msg.className = "panel"; msg.textContent = "No products match. Please try another search."; grid.append(msg); return; }
-      products.forEach(product => {
+      products.forEach((product,index) => {
         const card = document.createElement("article"); card.className = "card";
+        card.style.animationDelay = `${Math.min(index * 45, 270)}ms`;
         const image = document.createElement("img"); image.src = product.image || ""; image.alt = product.name; image.loading = "lazy"; image.referrerPolicy = "no-referrer";
         const content = document.createElement("div"); content.className = "card-content";
         const category = document.createElement("p"); category.className = "category-label"; category.textContent = product.category;
@@ -355,6 +363,22 @@
       closeModal("cart-modal"); changeView("customer"); showCustomerTab("profile");
     });
     $("#logout-button").addEventListener("click", () => auth.signOut().catch(e => toast(e.message,true)));
+    $("#resend-verification").addEventListener("click", async () => {
+      if (!state.user || state.user.emailVerified) return;
+      try { await state.user.sendEmailVerification(); toast("Verification link sent. Check your inbox and spam folder."); }
+      catch(err) { toast(err.message,true); }
+    });
+    $("#check-verification").addEventListener("click", async () => {
+      if (!state.user) return;
+      try {
+        await state.user.reload();
+        await auth.currentUser.getIdToken(true);
+        state.user = auth.currentUser;
+        $("#verification-banner").hidden = state.user.emailVerified;
+        $("#customer-email").textContent = state.user.email + (state.user.emailVerified ? " · verified" : " · email verification required");
+        toast(state.user.emailVerified ? "Email verified. You can now order." : "Email is not verified yet.");
+      } catch(err) { toast(err.message,true); }
+    });
     $("#admin-exit").addEventListener("click", () => changeView("store"));
     $("#seed-catalog").addEventListener("click", async () => {
       try { const result = await call("seedCatalog"); toast(`${result.count} sample products loaded.`); }
@@ -398,7 +422,10 @@
     });
     $("#prepare-checkout").addEventListener("click", async () => {
       if (!state.user) { closeModal("cart-modal"); return showAuth("login"); }
-      if (!state.user.emailVerified) return toast("Verify your email before ordering.",true);
+      if (!state.user.emailVerified) {
+        closeModal("cart-modal"); changeView("customer"); showCustomerTab("profile");
+        return toast("Verify your email using the link in your inbox before ordering.",true);
+      }
       if (!state.cart.length) return toast("Your cart is empty.",true);
       try {
         const result = await call("createOrder",{items:state.cart});
@@ -440,6 +467,7 @@
       $("#account-button").textContent = user ? (user.displayName || "Account") : "Login / Account";
       if (!user) { $("#customer-view").hidden = true; $("#admin-view").hidden = true; changeView("store"); return; }
       $("#customer-email").textContent = user.email + (user.emailVerified ? " · verified" : " · email verification required");
+      $("#verification-banner").hidden = user.emailVerified;
       startCustomerListeners(user); changeView("store");
       try {
         const role = await call("getMyRole");

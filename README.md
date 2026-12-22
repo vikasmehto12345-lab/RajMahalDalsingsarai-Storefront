@@ -2,6 +2,8 @@
 
 A single responsive storefront with customer accounts, live catalog and order updates, and a restricted seller panel. Firebase Authentication protects accounts; Realtime Database rules keep profile and order data private; Cloud Functions validate stock, calculate order totals, and restrict seller actions.
 
+The interface uses lightweight CSS 3D hover/entrance effects and a floating hero detail, with reduced-motion preferences respected. New accounts receive a Firebase email verification link; customers can resend or re-check it, and checkout is blocked until Firebase confirms the email. This is link verification, not an emailed OTP.
+
 ## Important payment boundary
 
 The current checkout supports UPI deep links and manual UTR review by the seller. It does **not** automatically verify a bank transfer, and Dodo Payments/cards are not wired up. Do not mark an order paid until the payment is confirmed in the merchant account. An active Dodo merchant account, current API documentation, API key, and webhook secret are needed to implement and test automated checkout and webhook verification. Keep all gateway secrets in Firebase Secret Manager, never in the browser or Git.
