@@ -4,339 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#211c4b">
-  <meta name="description" content="Explore festive and everyday fashion at Raj Mahal Dalsingsarai. Browse sarees, kurtas, shirts, denim and more.">
+  <meta name="description" content="Shop festive and everyday fashion at Raj Mahal Dalsingsarai.">
   <title>Raj Mahal Dalsingsarai | Fashion for Every Occasion</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #211c4b;
-      --gold: #d98b17;
-      --paper: #fbf8f2;
-      --muted: #657084;
-      --line: #e9e3d8;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: #20243a;
-      background: var(--paper);
-      font: 16px/1.5 "DM Sans", sans-serif;
-    }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .announcement {
-      padding: .55rem 1rem;
-      color: #ffe3a2;
-      background: #111126;
-      text-align: center;
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .02em;
-    }
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      color: white;
-      background: linear-gradient(115deg, #211c4b, #31286e 65%, #4b246e);
-      box-shadow: 0 8px 26px #211c4b24;
-    }
-    .header-inner, .nav-inner, main, footer {
-      width: min(1120px, calc(100% - 2rem));
-      margin-inline: auto;
-    }
-    .header-inner {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      color: inherit;
-      text-decoration: none;
-      min-width: max-content;
-    }
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border: 1px solid #fff9;
-      border-radius: 14px;
-      color: #211c4b;
-      background: linear-gradient(145deg, #ffe19a, #e6a530);
-      font-weight: 900;
-      box-shadow: 0 5px 16px #0e0b2c55;
-    }
-    .brand-name {
-      margin: 0;
-      font: 800 1.15rem/1.2 "Playfair Display", serif;
-    }
-    .brand-name span { color: #ffd47c; }
-    .brand-caption { margin: .2rem 0 0; color: #d3d0ed; font-size: .72rem; }
-    .search {
-      position: relative;
-      width: min(350px, 36vw);
-    }
-    .search input {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: .72rem 1rem .72rem 2.6rem;
-      color: #20243a;
-      background: white;
-      outline: 2px solid transparent;
-    }
-    .search input:focus { outline-color: #f3bd55; }
-    .search-icon { position: absolute; left: .9rem; top: .65rem; color: #788096; }
-    .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(230px, .7fr);
-      gap: 2rem;
-      align-items: center;
-      margin: 2rem 0 2.4rem;
-      padding: clamp(2rem, 5vw, 4rem);
-      min-height: 350px;
-      border: 1px solid #e6d9bb;
-      border-radius: 28px;
-      color: white;
-      background:
-        radial-gradient(ellipse at 86% 16%, #89519d99, transparent 38%),
-        linear-gradient(120deg, #211c4b 0%, #342773 58%, #4b2667 100%);
-      box-shadow: 0 18px 42px #211c4b20;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      opacity: .16;
-      background: repeating-linear-gradient(45deg, transparent 0 10px, #fff 11px 12px, transparent 13px 22px);
-      mask-image: linear-gradient(90deg, transparent, black);
-    }
-    .eyebrow {
-      display: inline-flex;
-      padding: .35rem .7rem;
-      border-radius: 99px;
-      color: #261b47;
-      background: #ffd47c;
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { font-family: "Playfair Display", serif; }
-    .hero h1 {
-      max-width: 650px;
-      margin: 1rem 0 .75rem;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      line-height: 1.04;
-      letter-spacing: -.035em;
-    }
-    .hero h1 span { color: #ffd47c; }
-    .hero-copy { max-width: 560px; margin: 0; color: #eeebfc; }
-    .hero-cta {
-      display: inline-block;
-      margin-top: 1.35rem;
-      padding: .8rem 1.1rem;
-      border-radius: 12px;
-      color: #211c4b;
-      background: #f6bf55;
-      text-decoration: none;
-      font-weight: 800;
-      box-shadow: 0 8px 18px #09071840;
-    }
-    .hero-cta:hover { background: #ffda84; }
-    .hero-art {
-      justify-self: end;
-      width: min(100%, 300px);
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border: 1px solid #ffffff44;
-      border-radius: 35% 35% 28px 28px;
-      background: #ffffff12;
-      box-shadow: inset 0 0 50px #ffffff12, 0 20px 30px #09071830;
-      font-size: clamp(5rem, 11vw, 8rem);
-    }
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin: 0 0 1rem;
-    }
-    .section-heading h2 { margin: 0; color: var(--ink); font-size: clamp(1.6rem, 4vw, 2rem); }
-    .section-heading p { margin: .3rem 0 0; color: var(--muted); font-size: .9rem; }
-    .categories {
-      display: flex;
-      gap: .55rem;
-      overflow-x: auto;
-      padding: .25rem .1rem .8rem;
-      scrollbar-width: thin;
-    }
-    .category {
-      flex: 0 0 auto;
-      padding: .55rem .9rem;
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      color: #465069;
-      background: white;
-      font-size: .82rem;
-      font-weight: 700;
-    }
-    .category:hover, .category[aria-pressed="true"] {
-      border-color: var(--ink);
-      color: white;
-      background: var(--ink);
-    }
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-      padding: .5rem 0 3rem;
-    }
-    .product {
-      overflow: hidden;
-      border: 1px solid #e9e3d8;
-      border-radius: 18px;
-      background: white;
-      box-shadow: 0 6px 18px #211c4b0d;
-      transition: transform .18s ease, box-shadow .18s ease;
-    }
-    .product:hover { transform: translateY(-4px); box-shadow: 0 14px 28px #211c4b18; }
-    .product-image {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 4.7;
-      object-fit: cover;
-      background: linear-gradient(145deg, #ece8f2, #f8ead2);
-    }
-    .product-info { padding: .9rem; }
-    .product-category {
-      margin: 0 0 .3rem;
-      color: #72579b;
-      font-size: .69rem;
-      font-weight: 800;
-      letter-spacing: .07em;
-      text-transform: uppercase;
-    }
-    .product h3 {
-      margin: 0;
-      color: #24233e;
-      font: 700 1rem/1.35 "DM Sans", sans-serif;
-    }
-    .product-brand { margin: .3rem 0 .7rem; color: var(--muted); font-size: .78rem; }
-    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-    .price { color: var(--ink); font-size: 1.08rem; font-weight: 800; }
-    .details-button {
-      border: 0;
-      border-radius: 9px;
-      padding: .48rem .7rem;
-      color: var(--ink);
-      background: #f4eddf;
-      font-size: .76rem;
-      font-weight: 800;
-    }
-    .details-button:hover { background: #ebd9b8; }
-    .empty {
-      grid-column: 1 / -1;
-      padding: 3rem 1rem;
-      border: 1px dashed #d9d2c5;
-      border-radius: 16px;
-      color: var(--muted);
-      background: white;
-      text-align: center;
-    }
-    .notice {
-      margin: 0 0 3rem;
-      padding: 1.1rem 1.2rem;
-      border: 1px solid #ead7ac;
-      border-radius: 16px;
-      color: #54431f;
-      background: #fff8e9;
-      font-size: .88rem;
-    }
-    footer {
-      padding: 1.5rem 0 2rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .82rem;
-    }
-    .dialog-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-      background: #0c0b1dbd;
-    }
-    .dialog-backdrop[hidden] { display: none; }
-    .dialog {
-      position: relative;
-      width: min(520px, 100%);
-      max-height: min(85vh, 700px);
-      overflow: auto;
-      padding: 1.4rem;
-      border-radius: 22px;
-      background: white;
-      box-shadow: 0 20px 70px #0005;
-    }
-    .dialog-close {
-      position: absolute;
-      top: .8rem;
-      right: .8rem;
-      width: 36px;
-      height: 36px;
-      border: 0;
-      border-radius: 50%;
-      color: var(--ink);
-      background: #f0eef5;
-      font-size: 1.2rem;
-    }
-    .dialog img {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      border-radius: 14px;
-      background: #f2edf5;
-    }
-    .dialog h2 { margin: 1rem 2.5rem .3rem 0; color: var(--ink); }
-    .dialog p { color: #535b6e; }
-    .dialog .dialog-price { color: var(--ink); font-size: 1.2rem; font-weight: 800; }
-    @media (max-width: 820px) {
-      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .hero { grid-template-columns: 1fr 220px; gap: 1.2rem; }
-    }
-    @media (max-width: 620px) {
-      .header-inner { min-height: 68px; flex-wrap: wrap; padding: .65rem 0; gap: .65rem; }
-      .brand-mark { width: 39px; height: 39px; }
-      .brand-name { font-size: 1rem; }
-      .search { order: 2; width: 100%; }
-      .hero { grid-template-columns: 1fr; min-height: unset; margin: 1.2rem 0 2rem; padding: 1.6rem; }
-      .hero-art { display: none; }
-      .hero h1 { font-size: clamp(2.3rem, 12vw, 3.5rem); }
-      .section-heading { align-items: start; flex-direction: column; }
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
-      .product-info { padding: .7rem; }
-      .product h3 { font-size: .9rem; }
-      .product-bottom { align-items: start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
+    :root{--ink:#211c4b;--gold:#dda13b;--paper:#fbf8f2;--muted:#657084;--line:#e9e3d8;--green:#16724a;--red:#b63446}
+    *{box-sizing:border-box}body{margin:0;color:#20243a;background:var(--paper);font:15px/1.5 "DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}
+    .announcement{padding:.5rem 1rem;color:#ffe3a2;background:#111126;text-align:center;font-size:.78rem;font-weight:700}
+    .header{position:sticky;top:0;z-index:5;color:white;background:linear-gradient(115deg,#211c4b,#31286e 65%,#4b246e);box-shadow:0 8px 26px #211c4b24}
+    .header-inner,main,footer{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+    .header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #fff9;border-radius:13px;color:var(--ink);background:linear-gradient(145deg,#ffe19a,#e6a530);font-weight:900}
+    .brand-name{margin:0;font:800 1.12rem/1.2 "Playfair Display",serif}.brand-name span{color:#ffd47c}.brand-caption{margin:.15rem 0 0;color:#d3d0ed;font-size:.7rem}
+    .header-actions{display:flex;align-items:center;gap:.5rem}.button{border:0;border-radius:10px;padding:.62rem .85rem;color:white;background:#ffffff1a;font-size:.82rem;font-weight:800}.button:hover{background:#ffffff30}.button.primary{color:var(--ink);background:#f6bf55}.button.primary:hover{background:#ffda84}.button.dark{color:white;background:var(--ink)}.button.danger{background:#a82a3b}
+    main{padding-bottom:3rem}.hero{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:2rem;margin:2rem 0;padding:clamp(2rem,5vw,4rem);min-height:320px;border:1px solid #e6d9bb;border-radius:26px;color:white;background:radial-gradient(ellipse at 86% 16%,#89519d99,transparent 38%),linear-gradient(120deg,#211c4b,#342773 58%,#4b2667);box-shadow:0 18px 42px #211c4b20}
+    .eyebrow{display:inline-flex;padding:.35rem .7rem;border-radius:99px;color:#261b47;background:#ffd47c;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1,h2,h3{font-family:"Playfair Display",serif}.hero h1{max-width:640px;margin:1rem 0 .7rem;font-size:clamp(2.4rem,6vw,4.35rem);line-height:1.04}.hero h1 span{color:#ffd47c}.hero p{max-width:560px;color:#eeebfc}.hero-art{justify-self:end;width:min(100%,260px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffffff44;border-radius:35% 35% 24px 24px;background:#ffffff12;font-size:7rem}
+    .toolbar{display:flex;align-items:center;gap:.7rem;margin:1.5rem 0}.search{flex:1;min-width:120px;padding:.72rem .9rem;border:1px solid var(--line);border-radius:11px;background:white}.filters{display:flex;gap:.5rem;overflow:auto;padding:.1rem 0 .7rem}.chip{flex:0 0 auto;padding:.5rem .85rem;border:1px solid var(--line);border-radius:99px;color:#465069;background:#fff;font-size:.78rem;font-weight:700}.chip.active{border-color:var(--ink);color:#fff;background:var(--ink)}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin:2rem 0 .8rem}.section-heading h2{margin:0;color:var(--ink);font-size:1.8rem}.section-heading p{margin:.2rem 0 0;color:var(--muted);font-size:.86rem}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 6px 18px #211c4b0d}.card img{display:block;width:100%;aspect-ratio:4/4.7;object-fit:cover;background:#eee}.card-content{padding:.85rem}.category-label{margin:0 0 .25rem;color:#72579b;font-size:.67rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.card h3{margin:0;font:700 .98rem/1.35 "DM Sans",sans-serif}.meta{margin:.3rem 0 .65rem;color:var(--muted);font-size:.76rem}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.price{color:var(--ink);font-weight:800}.small-button{border:0;border-radius:9px;padding:.48rem .7rem;color:var(--ink);background:#f4eddf;font-size:.75rem;font-weight:800}.small-button:hover{background:#ebd9b8}
+    .panel{margin:2rem 0;padding:1.2rem;border:1px solid var(--line);border-radius:18px;background:white}.panel h2,.panel h3{margin-top:0;color:var(--ink)}.notice{margin:1rem 0;padding:1rem;border:1px solid #ead7ac;border-radius:14px;color:#54431f;background:#fff8e9;font-size:.85rem}
+    .field{display:grid;gap:.3rem;margin:.75rem 0}.field label{font-size:.76rem;font-weight:800;color:#4d5366}.field input,.field textarea,.field select{width:100%;padding:.68rem .75rem;border:1px solid #d8dce4;border-radius:9px;background:#fff}.field textarea{min-height:85px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.tab{border:1px solid var(--line);border-radius:9px;padding:.55rem .8rem;color:var(--ink);background:#fff;font-size:.78rem;font-weight:800}.tab.active{color:#fff;background:var(--ink)}
+    .list{display:grid;gap:.65rem}.list-item{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:#fff}.list-item p{margin:.12rem 0;color:var(--muted);font-size:.78rem}.status{display:inline-block;padding:.22rem .55rem;border-radius:99px;color:#664b14;background:#fff0c8;font-size:.68rem;font-weight:800;text-transform:uppercase}
+    .modal-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1rem;background:#0c0b1dbd}.modal-backdrop[hidden]{display:none}.modal{position:relative;width:min(520px,100%);max-height:90vh;overflow:auto;padding:1.35rem;border-radius:20px;background:white;box-shadow:0 20px 70px #0005}.modal-close{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border:0;border-radius:50%;background:#efedf5;color:var(--ink);font-size:1.2rem}.modal h2{margin:.15rem 2rem 1rem 0;color:var(--ink)}.modal img{width:100%;max-height:280px;object-fit:cover;border-radius:12px}
+    .toast{position:fixed;right:1rem;bottom:1rem;z-index:40;max-width:min(420px,calc(100% - 2rem));padding:.85rem 1rem;border-radius:11px;color:white;background:var(--ink);box-shadow:0 8px 22px #0003}.toast.error{background:var(--red)}.toast[hidden]{display:none}
+    footer{padding:1.5rem 0 2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+    [hidden]{display:none!important}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:620px){.header-inner{min-height:65px;flex-wrap:wrap;padding:.6rem 0}.brand-name{font-size:.98rem}.brand-mark{width:38px;height:38px}.header-actions{gap:.3rem}.button{padding:.52rem .6rem;font-size:.74rem}.hero{grid-template-columns:1fr;margin:1.1rem 0;padding:1.6rem;min-height:unset}.hero-art{display:none}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.card-content{padding:.65rem}.card h3{font-size:.86rem}.card-bottom{align-items:flex-start;flex-direction:column}.row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -345,160 +48,411 @@
     <div class="header-inner">
       <a class="brand" href="#" aria-label="Raj Mahal Dalsingsarai home">
         <span class="brand-mark" aria-hidden="true">RM</span>
-        <span>
-          <span class="brand-name">Raj Mahal <span>Dalsingsarai</span></span>
-          <span class="brand-caption">Fashion for every occasion</span>
-        </span>
+        <span><span class="brand-name">Raj Mahal <span>Dalsingsarai</span></span><span class="brand-caption" id="sync-state">Connecting securely…</span></span>
       </a>
-      <label class="search">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="Search styles, brands or fabric" autocomplete="off" aria-label="Search products">
-      </label>
+      <div class="header-actions">
+        <button class="button" id="account-button">Login / Account</button>
+        <button class="button" id="orders-button" hidden>My Orders</button>
+        <button class="button primary" id="cart-button">Cart <span id="cart-count">0</span></button>
+      </div>
     </div>
   </header>
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="store-view">
       <div>
         <span class="eyebrow">A little everyday, a little extraordinary</span>
-        <h1 id="hero-title">Find your next <span>favourite</span>.</h1>
-        <p class="hero-copy">Explore festive favourites and everyday fashion from Raj Mahal Dalsingsarai — from timeless ethnic wear to easy, comfortable essentials.</p>
-        <a class="hero-cta" href="#collection">Explore the collection <span aria-hidden="true">→</span></a>
+        <h1>Find your next <span>favourite</span>.</h1>
+        <p>Explore festive favourites and everyday fashion from Raj Mahal Dalsingsarai — from timeless ethnic wear to comfortable essentials.</p>
+        <button class="button primary" onclick="document.querySelector('#collection').scrollIntoView({behavior:'smooth'})">Explore collection →</button>
       </div>
       <div class="hero-art" aria-hidden="true">✦</div>
     </section>
 
     <section id="collection" aria-labelledby="collection-title">
       <div class="section-heading">
-        <div>
-          <h2 id="collection-title">Explore the collection</h2>
-          <p>Browse a selection of styles and discover what suits you.</p>
-        </div>
+        <div><h2 id="collection-title">Explore the collection</h2><p>Live product listings from the store.</p></div>
         <span id="result-count" aria-live="polite"></span>
       </div>
-      <div class="categories" id="categories" aria-label="Filter by category"></div>
-      <div class="product-grid" id="products"></div>
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Search styles, brands or fabric" aria-label="Search products">
+        <select id="sort" class="search" aria-label="Sort products" style="flex:0 1 190px"><option value="newest">Sort: Newest</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select>
+      </div>
+      <div id="categories" class="filters" aria-label="Filter by category"></div>
+      <div id="products" class="grid"></div>
     </section>
 
-    <p class="notice"><strong>Please note:</strong> This is a browse-only catalogue. The listed products and prices are sample details; availability and current pricing should be confirmed directly with the store. Online checkout, customer accounts, payments, order tracking, and seller tools are not enabled.</p>
+    <section id="customer-view" class="panel" hidden>
+      <div class="section-heading"><div><h2>Your account</h2><p id="customer-email"></p></div><button class="button dark" id="logout-button">Log out</button></div>
+      <div class="tabs"><button class="tab active" data-customer-tab="orders">Orders</button><button class="tab" data-customer-tab="profile">Delivery profile</button></div>
+      <div id="customer-orders"></div>
+      <form id="profile-form" hidden>
+        <div class="row"><div class="field"><label for="profile-name">Full name</label><input id="profile-name" required maxlength="100"></div><div class="field"><label for="profile-phone">Mobile</label><input id="profile-phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10"></div></div>
+        <div class="field"><label for="profile-address">Delivery address</label><textarea id="profile-address" required maxlength="500"></textarea></div>
+        <div class="row"><div class="field"><label for="profile-pincode">Pincode</label><input id="profile-pincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></div><div class="field"><label for="profile-whatsapp">WhatsApp (optional)</label><input id="profile-whatsapp" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10"></div></div>
+        <button class="button dark" type="submit">Save delivery profile</button>
+      </form>
+    </section>
+
+    <section id="admin-view" class="panel" hidden>
+      <div class="section-heading"><div><span class="eyebrow">Verified seller access</span><h2>Owner Control Panel</h2><p>Live product, order and customer information.</p></div><button class="button dark" id="admin-exit">Back to Store</button></div>
+      <div class="tabs"><button class="tab active" data-admin-tab="orders">Orders</button><button class="tab" data-admin-tab="products">Products</button><button class="tab" data-admin-tab="customers">Customers</button></div>
+      <button class="button primary" id="seed-catalog" hidden>Load sample catalog</button>
+      <button class="button" id="import-catalog" hidden>Import existing catalog</button>
+      <div id="admin-orders" class="list"></div>
+      <div id="admin-products" hidden>
+        <form id="product-form" class="panel">
+          <h3 id="product-form-title">Add a product</h3><input id="product-id" type="hidden">
+          <div class="row"><div class="field"><label for="product-name">Product name</label><input id="product-name" required maxlength="120"></div><div class="field"><label for="product-brand">Brand</label><input id="product-brand" required maxlength="100"></div></div>
+          <div class="row"><div class="field"><label for="product-category">Category</label><input id="product-category" required maxlength="80"></div><div class="field"><label for="product-fabric">Fabric</label><input id="product-fabric" maxlength="80"></div></div>
+          <div class="row"><div class="field"><label for="product-price">Price (₹)</label><input id="product-price" type="number" min="1" max="1000000" step="1" required></div><div class="field"><label for="product-stock">Stock</label><input id="product-stock" type="number" min="0" max="100000" step="1" required></div></div>
+          <div class="field"><label for="product-image">Image URL</label><input id="product-image" type="url" required maxlength="1000" placeholder="https://…"></div>
+          <div class="field"><label for="product-description">Description</label><textarea id="product-description" required maxlength="1000"></textarea></div>
+          <button class="button dark" type="submit">Publish product</button> <button class="button" type="button" id="product-clear">Clear</button>
+        </form>
+        <div id="admin-product-list" class="list"></div>
+      </div>
+      <div id="admin-customers" class="list" hidden></div>
+    </section>
+    <p class="notice"><strong>Payment:</strong> UPI checkout with manual payment-reference verification is provided. It becomes operational after the Firebase backend and App Check are configured. Never share card PINs, UPI PINs, OTPs, or passwords. Automated Dodo checkout is not enabled until its merchant API and webhook are securely configured.</p>
   </main>
-  <footer>
-    <strong>Raj Mahal Dalsingsarai</strong> · Fashion for every occasion<br>
-    Browse-only website · No customer information or payment details are collected here.
-  </footer>
-  <div class="dialog-backdrop" id="dialog-backdrop" hidden>
-    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-      <button class="dialog-close" id="dialog-close" aria-label="Close product details">×</button>
-      <img id="dialog-image" alt="">
-      <p class="product-category" id="dialog-category"></p>
-      <h2 id="dialog-title"></h2>
-      <p id="dialog-brand"></p>
-      <p class="dialog-price" id="dialog-price"></p>
-      <p id="dialog-description"></p>
+  <footer><strong>Raj Mahal Dalsingsarai</strong> · Customer and seller data is protected by Firebase Authentication and database rules. Payments are never marked verified by the browser.</footer>
+
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close" data-close="auth-modal" aria-label="Close">×</button><h2 id="auth-title">Welcome to Raj Mahal</h2>
+      <div class="tabs"><button class="tab active" data-auth-tab="login">Login</button><button class="tab" data-auth-tab="register">Create account</button><button class="tab" data-auth-tab="reset">Reset password</button></div>
+      <form id="login-form"><div class="field"><label for="login-email">Email</label><input id="login-email" type="email" required autocomplete="email"></div><div class="field"><label for="login-password">Password</label><input id="login-password" type="password" required autocomplete="current-password"></div><button class="button dark" type="submit">Login</button></form>
+      <form id="register-form" hidden><div class="field"><label for="register-name">Full name</label><input id="register-name" required maxlength="100" autocomplete="name"></div><div class="field"><label for="register-email">Email</label><input id="register-email" type="email" required autocomplete="email"></div><div class="field"><label for="register-password">Password (8+ characters)</label><input id="register-password" type="password" required minlength="8" autocomplete="new-password"></div><button class="button dark" type="submit">Create account &amp; verify email</button></form>
+      <form id="reset-form" hidden><div class="field"><label for="reset-email">Account email</label><input id="reset-email" type="email" required autocomplete="email"></div><button class="button dark" type="submit">Send reset email</button></form>
     </section>
   </div>
+  <div class="modal-backdrop" id="product-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-name"><button class="modal-close" data-close="product-modal" aria-label="Close">×</button><img id="detail-image" alt=""><p class="category-label" id="detail-category"></p><h2 id="detail-name"></h2><p id="detail-description"></p><p class="price" id="detail-price"></p><div class="field"><label for="detail-size">Size</label><select id="detail-size"></select></div><button class="button primary" id="detail-add">Add to Cart</button></section></div>
+  <div class="modal-backdrop" id="cart-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="cart-title"><button class="modal-close" data-close="cart-modal" aria-label="Close">×</button><h2 id="cart-title">Your cart</h2><div id="cart-lines" class="list"></div><p><strong>Total: <span id="cart-total">₹0</span></strong></p><div class="notice">Complete your delivery profile before checkout. The server confirms current prices and stock, then creates the UPI payment amount. The owner manually verifies payment before accepting the order.</div><button class="button" id="checkout-profile" type="button">Edit delivery profile</button> <button class="button primary" id="prepare-checkout" type="button">Create order &amp; continue to UPI</button><div id="payment-step" hidden><p id="payment-order-summary"></p><a id="upi-pay" class="button dark" href="#" target="_blank" rel="noopener">Pay with UPI</a><form id="payment-reference-form"><div class="field"><label for="checkout-utr">UPI UTR / payment reference</label><input id="checkout-utr" required minlength="6" maxlength="40" autocomplete="off"></div><button class="button primary" type="submit">Submit reference for verification</button></form></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <script>
-    const products = [
-      { name: "Royal Oxford Cotton Shirt", brand: "Raj Mahal Signature", category: "Men's Shirts", price: 699, fabric: "100% Cotton", description: "A versatile cotton shirt for festive gatherings and everyday wear.", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80" },
-      { name: "Banarasi Zari Silk Saree", brand: "Kashi Kala Weaves", category: "Women's Sarees", price: 1499, fabric: "Banarasi Silk", description: "A festive saree inspired by classic Banarasi weaving.", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80" },
-      { name: "Stretch Dark Indigo Jeans", brand: "Denim Craft India", category: "Men's Jeans", price: 899, fabric: "Cotton blend", description: "Classic dark denim with a comfortable everyday fit.", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80" },
-      { name: "Chikankari Anarkali Suit", brand: "Noor-e-Awadh", category: "Women's Kurtis", price: 799, fabric: "Georgette", description: "A graceful Anarkali-inspired style with delicate detailing.", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80" },
-      { name: "Festive Jacquard Kurta Set", brand: "Raj Mahal Royal", category: "Men's Ethnic Wear", price: 1199, fabric: "Silk Jacquard", description: "A celebratory kurta set for weddings and special occasions.", image: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=700&q=80" },
-      { name: "Kids Festive Kurta Combo", brand: "Little Nawabs", category: "Kids Wear", price: 549, fabric: "Cotton blend", description: "A comfortable festive outfit for the little ones.", image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80" }
-    ];
-    const categories = ["All styles", ...new Set(products.map(product => product.category))];
-    let activeCategory = "All styles";
-    const categoriesElement = document.querySelector("#categories");
-    const productsElement = document.querySelector("#products");
-    const searchElement = document.querySelector("#search");
-    const backdrop = document.querySelector("#dialog-backdrop");
-
-    function renderCategories() {
-      categoriesElement.replaceChildren();
-      categories.forEach(category => {
-        const button = document.createElement("button");
-        button.className = "category";
-        button.type = "button";
-        button.textContent = category;
-        button.setAttribute("aria-pressed", String(category === activeCategory));
-        button.addEventListener("click", () => {
-          activeCategory = category;
-          renderCategories();
-          renderProducts();
-        });
-        categoriesElement.append(button);
-      });
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkwCTvPSyGbNdf87FRu5vldG1YNfpj6w4",
+      authDomain: "rajmahaldalsingsarai.firebaseapp.com",
+      databaseURL: "https://rajmahaldalsingsarai-default-rtdb.firebaseio.com",
+      projectId: "rajmahaldalsingsarai",
+      storageBucket: "rajmahaldalsingsarai.firebasestorage.app",
+      messagingSenderId: "822158516188",
+      appId: "1:822158516188:web:cb1619dde6ce4bcdd2f919",
+      appCheckSiteKey: "SET_RECAPTCHA_V3_SITE_KEY"
+    };
+    const SHOP_UPI_ID = "7065965752-5@ybl";
+    firebase.initializeApp(firebaseConfig);
+    if (firebaseConfig.appCheckSiteKey !== "SET_RECAPTCHA_V3_SITE_KEY") {
+      firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(firebaseConfig.appCheckSiteKey), true);
     }
+    const auth = firebase.auth();
+    const db = firebase.database();
+    const functions = firebase.app().functions("us-central1");
+    const state = { user: null, isAdmin: false, products: [], activeCategory: "All styles", product: null, pendingOrderId: null, cart: [], ordersRef: null, profileRef: null, adminRefs: [] };
+    const $ = selector => document.querySelector(selector);
+    const money = value => `₹${Number(value || 0).toLocaleString("en-IN")}`;
+    const safeText = value => String(value ?? "");
 
-    function openDetails(product) {
-      document.querySelector("#dialog-image").src = product.image;
-      document.querySelector("#dialog-image").alt = product.name;
-      document.querySelector("#dialog-category").textContent = product.category;
-      document.querySelector("#dialog-title").textContent = product.name;
-      document.querySelector("#dialog-brand").textContent = `${product.brand} · ${product.fabric}`;
-      document.querySelector("#dialog-price").textContent = `Sample price: ₹${product.price.toLocaleString("en-IN")}`;
-      document.querySelector("#dialog-description").textContent = product.description;
-      backdrop.hidden = false;
-      document.querySelector("#dialog-close").focus();
+    function toast(message, error = false) {
+      const el = $("#toast"); el.textContent = message; el.classList.toggle("error", error); el.hidden = false;
+      clearTimeout(toast.timer); toast.timer = setTimeout(() => { el.hidden = true; }, 4500);
     }
-
+    function call(name, data = {}) { return functions.httpsCallable(name)(data).then(result => result.data); }
+    function changeView(view) {
+      $("#store-view").hidden = view === "admin";
+      $("#collection").hidden = view === "admin";
+      $("#customer-view").hidden = view !== "customer";
+      $("#admin-view").hidden = view !== "admin";
+      if (view === "customer" && state.user) startCustomerListeners(state.user);
+      if (view === "admin") location.hash = "admin";
+      else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    }
+    function openModal(id) { $("#" + id).hidden = false; $("#" + id + " .modal-close")?.focus(); }
+    function closeModal(id) { $("#" + id).hidden = true; }
     function renderProducts() {
-      const query = searchElement.value.trim().toLocaleLowerCase();
-      const matches = products.filter(product => {
-        const categoryMatches = activeCategory === "All styles" || product.category === activeCategory;
-        const searchMatches = `${product.name} ${product.brand} ${product.category} ${product.fabric}`.toLocaleLowerCase().includes(query);
-        return categoryMatches && searchMatches;
-      });
-      productsElement.replaceChildren();
-      document.querySelector("#result-count").textContent = `${matches.length} styles`;
-      if (!matches.length) {
-        const message = document.createElement("p");
-        message.className = "empty";
-        message.textContent = "No styles match that search. Try another word or category.";
-        productsElement.append(message);
-        return;
-      }
-      matches.forEach(product => {
-        const card = document.createElement("article");
-        card.className = "product";
-        const image = document.createElement("img");
-        image.className = "product-image";
-        image.src = product.image;
-        image.alt = product.name;
-        image.loading = "lazy";
-        image.referrerPolicy = "no-referrer";
-        const info = document.createElement("div");
-        info.className = "product-info";
-        const category = document.createElement("p");
-        category.className = "product-category";
-        category.textContent = product.category;
-        const title = document.createElement("h3");
-        title.textContent = product.name;
-        const brand = document.createElement("p");
-        brand.className = "product-brand";
-        brand.textContent = product.brand;
-        const bottom = document.createElement("div");
-        bottom.className = "product-bottom";
-        const price = document.createElement("span");
-        price.className = "price";
-        price.textContent = `₹${product.price.toLocaleString("en-IN")}`;
-        const button = document.createElement("button");
-        button.className = "details-button";
-        button.type = "button";
-        button.textContent = "View details";
-        button.addEventListener("click", () => openDetails(product));
-        bottom.append(price, button);
-        info.append(category, title, brand, bottom);
-        card.append(image, info);
-        productsElement.append(card);
+      const query = $("#search").value.trim().toLowerCase();
+      let products = state.products.filter(p => p.active !== false);
+      if (state.activeCategory !== "All styles") products = products.filter(p => p.category === state.activeCategory);
+      if (query) products = products.filter(p => [p.name,p.brand,p.category,p.fabric].join(" ").toLowerCase().includes(query));
+      const mode = $("#sort").value;
+      products.sort((a,b) => mode === "price-low" ? a.price - b.price : mode === "price-high" ? b.price - a.price : (b.updatedAt || 0) - (a.updatedAt || 0));
+      $("#result-count").textContent = `${products.length} styles`;
+      const categories = ["All styles", ...new Set(state.products.map(p => p.category).filter(Boolean))];
+      $("#categories").replaceChildren(...categories.map(category => {
+        const button = document.createElement("button"); button.className = "chip" + (category === state.activeCategory ? " active" : ""); button.textContent = category;
+        button.addEventListener("click", () => { state.activeCategory = category; renderProducts(); }); return button;
+      }));
+      const grid = $("#products"); grid.replaceChildren();
+      if (!products.length) { const msg = document.createElement("p"); msg.className = "panel"; msg.textContent = "No products match. Please try another search."; grid.append(msg); return; }
+      products.forEach(product => {
+        const card = document.createElement("article"); card.className = "card";
+        const image = document.createElement("img"); image.src = product.image || ""; image.alt = product.name; image.loading = "lazy"; image.referrerPolicy = "no-referrer";
+        const content = document.createElement("div"); content.className = "card-content";
+        const category = document.createElement("p"); category.className = "category-label"; category.textContent = product.category;
+        const name = document.createElement("h3"); name.textContent = product.name;
+        const meta = document.createElement("p"); meta.className = "meta"; meta.textContent = `${product.brand || ""}${product.fabric ? " · " + product.fabric : ""}`;
+        const bottom = document.createElement("div"); bottom.className = "card-bottom";
+        const price = document.createElement("span"); price.className = "price"; price.textContent = money(product.price);
+        const button = document.createElement("button"); button.className = "small-button"; button.textContent = product.stock > 0 ? "Details / Add" : "Sold out"; button.disabled = product.stock <= 0; button.addEventListener("click", () => showProduct(product));
+        bottom.append(price,button); content.append(category,name,meta,bottom); card.append(image,content); grid.append(card);
       });
     }
+    function showProduct(product) {
+      state.product = product; $("#detail-image").src = product.image || ""; $("#detail-image").alt = product.name;
+      $("#detail-category").textContent = product.category || ""; $("#detail-name").textContent = product.name;
+      $("#detail-description").textContent = product.description || ""; $("#detail-price").textContent = money(product.price);
+      const sizes = Array.isArray(product.sizes) && product.sizes.length ? product.sizes : ["Free Size"];
+      $("#detail-size").replaceChildren(...sizes.map(size => { const o = document.createElement("option"); o.value = size; o.textContent = size; return o; }));
+      openModal("product-modal");
+    }
+    function saveCart() {
+      $("#cart-count").textContent = state.cart.reduce((sum,item) => sum + item.qty,0);
+    }
+    function renderCart() {
+      const root = $("#cart-lines"); root.replaceChildren();
+      state.cart = state.cart.filter(item => state.products.some(p => p.id === item.productId && p.stock > 0));
+      let total = 0;
+      state.cart.forEach(item => {
+        const product = state.products.find(p => p.id === item.productId); if (!product) return;
+        total += product.price * item.qty;
+        const row = document.createElement("div"); row.className = "list-item";
+        const info = document.createElement("div"); const name = document.createElement("strong"); name.textContent = product.name;
+        const meta = document.createElement("p"); meta.textContent = `Size ${item.size} · ${item.qty} × ${money(product.price)}`;
+        const remove = document.createElement("button"); remove.className = "small-button"; remove.textContent = "Remove"; remove.addEventListener("click", () => { state.cart = state.cart.filter(x => x !== item); renderCart(); saveCart(); });
+        info.append(name,meta); row.append(info,remove); root.append(row);
+      });
+      $("#cart-total").textContent = money(total);
+      $("#prepare-checkout").hidden = !state.cart.length || Boolean(state.pendingOrderId);
+      $("#payment-step").hidden = !state.pendingOrderId;
+      saveCart();
+    }
+    function showAuth(tab = "login") {
+      openModal("auth-modal"); document.querySelectorAll("[data-auth-tab]").forEach(b => b.classList.toggle("active", b.dataset.authTab === tab));
+      ["login","register","reset"].forEach(name => $("#" + name + "-form").hidden = name !== tab);
+    }
+    function stopListeners() {
+      if (state.ordersRef) { state.ordersRef.off(); state.ordersRef = null; }
+      if (state.profileRef) { state.profileRef.off(); state.profileRef = null; }
+      state.adminRefs.forEach(ref => ref.off()); state.adminRefs = [];
+    }
+    function startCustomerListeners(user) {
+      if (state.ordersRef) state.ordersRef.off();
+      if (state.profileRef) state.profileRef.off();
+      state.ordersRef = db.ref("orders").orderByChild("customerUid").equalTo(user.uid);
+      state.ordersRef.on("value", snap => renderOrderList("#customer-orders", Object.values(snap.val() || {})), error => toast("Orders unavailable: " + error.message, true));
+      state.profileRef = db.ref("profiles/" + user.uid);
+      state.profileRef.on("value", snap => {
+        const profile = snap.val() || {};
+        $("#profile-name").value = profile.name || user.displayName || "";
+        $("#profile-phone").value = profile.phone || "";
+        $("#profile-address").value = profile.address || "";
+        $("#profile-pincode").value = profile.pincode || "";
+        $("#profile-whatsapp").value = profile.whatsapp || "";
+      }, error => toast("Profile unavailable: " + error.message, true));
+    }
+    function renderOrderList(selector, orders) {
+      const root = $(selector); root.replaceChildren();
+      orders.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (!orders.length) { const p = document.createElement("p"); p.textContent = "No orders yet."; root.append(p); return; }
+      orders.forEach(order => {
+        const item = document.createElement("div"); item.className = "list-item";
+        const info = document.createElement("div"); const title = document.createElement("strong"); title.textContent = `${order.id} · ${money(order.total)}`;
+        const details = document.createElement("p"); details.textContent = `${(order.items || []).map(x => `${x.name} × ${x.qty} (${x.size})`).join(", ")} · UTR ${order.utr || "not submitted"}`;
+        const status = document.createElement("span"); status.className = "status"; status.textContent = `${order.status || "pending"} · payment ${order.paymentStatus || "unverified"}`;
+        info.append(title,details); item.append(info,status); root.append(item);
+      });
+    }
+    function startAdminListeners() {
+      stopListeners();
+      const ordersRef = db.ref("orders"); const profilesRef = db.ref("profiles"); const productsRef = db.ref("products");
+      state.adminRefs = [ordersRef,profilesRef,productsRef];
+      ordersRef.on("value", snap => renderAdminOrders(Object.values(snap.val() || {})), error => toast("Admin orders unavailable: " + error.message, true));
+      profilesRef.on("value", snap => renderCustomers(Object.values(snap.val() || {})), error => toast("Customer data unavailable: " + error.message, true));
+      productsRef.on("value", snap => {
+        state.products = Object.entries(snap.val() || {}).map(([id,p]) => ({...p,id}));
+        renderProducts(); renderAdminProducts();
+        $("#seed-catalog").hidden = state.products.length !== 0;
+        $("#import-catalog").hidden = state.products.length !== 0;
+      }, error => toast("Product data unavailable: " + error.message, true));
+    }
+    function renderAdminOrders(orders) {
+      orders.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const root = $("#admin-orders"); root.replaceChildren();
+      if (!orders.length) { root.textContent = "No orders yet."; return; }
+      orders.forEach(order => {
+        const box = document.createElement("article"); box.className = "list-item";
+        const detail = document.createElement("div"); const title = document.createElement("strong"); title.textContent = `${order.id} · ${order.customerName} · ${money(order.total)}`;
+        const body = document.createElement("p"); body.textContent = `${order.customerEmail} · ${order.customerPhone} · UTR ${order.utr || "not submitted"} · ${order.address}`;
+        const products = document.createElement("p"); products.textContent = (order.items || []).map(i => `${i.name} × ${i.qty} (${i.size})`).join(", ");
+        const status = document.createElement("p"); status.textContent = `Order: ${order.status} · Payment: ${order.paymentStatus}`;
+        detail.append(title,body,products,status);
+        const actions = document.createElement("div");
+        const availableActions = order.status === "pending" ? [["accepted","Accept"],["rejected","Reject"]] :
+          order.status === "awaiting_payment" ? [["rejected","Cancel & restock"]] :
+          order.status === "accepted" ? [["delivered","Delivered"]] : [];
+        availableActions.forEach(([value,label]) => {
+          const button = document.createElement("button"); button.className = "small-button"; button.textContent = label;
+          button.addEventListener("click", () => updateOrder(order.id,value)); actions.append(button);
+        });
+        if (order.paymentStatus === "unverified") {
+          const paid = document.createElement("button"); paid.className = "small-button"; paid.textContent = "Verify UPI payment";
+          paid.addEventListener("click", () => verifyPayment(order.id)); actions.append(paid);
+        }
+        box.append(detail,actions); root.append(box);
+      });
+    }
+    function renderCustomers(customers) {
+      const root = $("#admin-customers"); root.replaceChildren();
+      Object.entries(customers).forEach(([uid,c]) => { const row = document.createElement("div"); row.className = "list-item";
+        const info = document.createElement("div"); const name = document.createElement("strong"); name.textContent = c.name || "Customer";
+        const detail = document.createElement("p"); detail.textContent = `${c.email || ""} · ${c.phone || ""} · ${c.address || ""}`;
+        info.append(name,detail); row.append(info); root.append(row); });
+      if (!customers.length) root.textContent = "No customers yet.";
+    }
+    function renderAdminProducts() {
+      const root = $("#admin-product-list"); if (!root) return; root.replaceChildren();
+      state.products.forEach(product => {
+        const row = document.createElement("div"); row.className = "list-item";
+        const info = document.createElement("div"); const name = document.createElement("strong"); name.textContent = product.name;
+        const detail = document.createElement("p"); detail.textContent = `${product.category} · ${money(product.price)} · Stock ${product.stock}`;
+        info.append(name,detail); const actions = document.createElement("div");
+        const edit = document.createElement("button"); edit.className = "small-button"; edit.textContent = "Edit"; edit.addEventListener("click", () => fillProductForm(product));
+        const remove = document.createElement("button"); remove.className = "small-button"; remove.textContent = "Delete"; remove.addEventListener("click", async () => { if (!confirm(`Delete ${product.name}?`)) return; try { await call("deleteProduct",{productId:product.id}); toast("Product deleted."); } catch(e) { toast(e.message,true); } });
+        actions.append(edit,remove); row.append(info,actions); root.append(row);
+      });
+    }
+    function fillProductForm(p) {
+      $("#product-id").value = p.id; $("#product-name").value = p.name || ""; $("#product-brand").value = p.brand || "";
+      $("#product-category").value = p.category || ""; $("#product-fabric").value = p.fabric || ""; $("#product-price").value = p.price || "";
+      $("#product-stock").value = p.stock ?? 0; $("#product-image").value = p.image || ""; $("#product-description").value = p.description || "";
+      $("#product-form-title").textContent = "Edit product";
+    }
+    async function updateOrder(orderId,status) {
+      try { await call("updateOrderStatus",{orderId,status}); toast("Order updated."); } catch(e) { toast(e.message,true); }
+    }
+    async function verifyPayment(orderId) {
+      try { await call("verifyOrderPayment",{orderId}); toast("Payment marked verified."); } catch(e) { toast(e.message,true); }
+    }
+    function showCustomerTab(tab) {
+      $("#customer-orders").hidden = tab !== "orders"; $("#profile-form").hidden = tab !== "profile";
+      document.querySelectorAll("[data-customer-tab]").forEach(b => b.classList.toggle("active", b.dataset.customerTab === tab));
+    }
+    function showAdminTab(tab) {
+      ["orders","products","customers"].forEach(name => $("#admin-" + name).hidden = name !== tab);
+      document.querySelectorAll("[data-admin-tab]").forEach(b => b.classList.toggle("active", b.dataset.adminTab === tab));
+    }
 
-    document.querySelector("#dialog-close").addEventListener("click", () => { backdrop.hidden = true; });
-    backdrop.addEventListener("click", event => { if (event.target === backdrop) backdrop.hidden = true; });
-    document.addEventListener("keydown", event => { if (event.key === "Escape") backdrop.hidden = true; });
-    searchElement.addEventListener("input", renderProducts);
-    renderCategories();
-    renderProducts();
+    $("#account-button").addEventListener("click", () => {
+      if (!state.user) return showAuth("login");
+      if (state.isAdmin) { changeView("admin"); startAdminListeners(); showAdminTab("orders"); }
+      else { changeView("customer"); showCustomerTab("orders"); }
+    });
+    $("#orders-button").addEventListener("click", () => { changeView("customer"); showCustomerTab("orders"); });
+    $("#cart-button").addEventListener("click", () => { renderCart(); openModal("cart-modal"); });
+    $("#checkout-profile").addEventListener("click", () => {
+      if (!state.user) { closeModal("cart-modal"); return showAuth("login"); }
+      closeModal("cart-modal"); changeView("customer"); showCustomerTab("profile");
+    });
+    $("#logout-button").addEventListener("click", () => auth.signOut().catch(e => toast(e.message,true)));
+    $("#admin-exit").addEventListener("click", () => changeView("store"));
+    $("#seed-catalog").addEventListener("click", async () => {
+      try { const result = await call("seedCatalog"); toast(`${result.count} sample products loaded.`); }
+      catch(err) { toast(err.message,true); }
+    });
+    $("#import-catalog").addEventListener("click", async () => {
+      try { const result = await call("importLegacyCatalog"); toast(`${result.count} safe catalog items imported.`); }
+      catch(err) { toast(err.message,true); }
+    });
+    $("#search").addEventListener("input", renderProducts); $("#sort").addEventListener("change", renderProducts);
+    $("#detail-add").addEventListener("click", () => {
+      if (!state.user) { closeModal("product-modal"); showAuth("login"); toast("Login or create an account to add items."); return; }
+      const size = $("#detail-size").value, productId = state.product.id;
+      const existing = state.cart.find(i => i.productId === productId && i.size === size);
+      if (existing) existing.qty += 1; else state.cart.push({productId,size,qty:1});
+      saveCart(); closeModal("product-modal"); toast("Added to cart.");
+    });
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.hidden = true; }));
+    document.querySelectorAll("[data-auth-tab]").forEach(b => b.addEventListener("click", () => showAuth(b.dataset.authTab)));
+    document.querySelectorAll("[data-admin-tab]").forEach(b => b.addEventListener("click", () => showAdminTab(b.dataset.adminTab)));
+    document.querySelectorAll("[data-customer-tab]").forEach(b => b.addEventListener("click", () => showCustomerTab(b.dataset.customerTab)));
+    $("#login-form").addEventListener("submit", async e => { e.preventDefault(); try { await auth.signInWithEmailAndPassword($("#login-email").value.trim(),$("#login-password").value); closeModal("auth-modal"); } catch(err) { toast(err.message,true); } });
+    $("#register-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      try {
+        const credential = await auth.createUserWithEmailAndPassword($("#register-email").value.trim(),$("#register-password").value);
+        await credential.user.updateProfile({displayName:$("#register-name").value.trim()});
+        await credential.user.sendEmailVerification();
+        await db.ref("profiles/" + credential.user.uid).set({name:$("#register-name").value.trim(),email:credential.user.email,createdAt:firebase.database.ServerValue.TIMESTAMP});
+        closeModal("auth-modal"); toast("Account created. Verify your email before ordering.");
+      } catch(err) { toast(err.message,true); }
+    });
+    $("#reset-form").addEventListener("submit", async e => { e.preventDefault(); try { await auth.sendPasswordResetEmail($("#reset-email").value.trim()); closeModal("auth-modal"); toast("Password reset email sent."); } catch(err) { toast(err.message,true); } });
+    $("#profile-form").addEventListener("submit", async e => {
+      e.preventDefault(); if (!state.user) return;
+      try {
+        await db.ref("profiles/" + state.user.uid).update({name:$("#profile-name").value.trim(),email:state.user.email,phone:$("#profile-phone").value.trim(),address:$("#profile-address").value.trim(),pincode:$("#profile-pincode").value.trim(),whatsapp:$("#profile-whatsapp").value.trim(),updatedAt:firebase.database.ServerValue.TIMESTAMP});
+        toast("Delivery profile saved.");
+      } catch(err) { toast(err.message,true); }
+    });
+    $("#prepare-checkout").addEventListener("click", async () => {
+      if (!state.user) { closeModal("cart-modal"); return showAuth("login"); }
+      if (!state.user.emailVerified) return toast("Verify your email before ordering.",true);
+      if (!state.cart.length) return toast("Your cart is empty.",true);
+      try {
+        const result = await call("createOrder",{items:state.cart});
+        state.pendingOrderId = result.orderId;
+        const upi = `upi://pay?pa=${encodeURIComponent(SHOP_UPI_ID)}&pn=${encodeURIComponent("Raj Mahal Dalsingsarai")}&am=${Number(result.total).toFixed(2)}&cu=INR&tn=${encodeURIComponent("Order " + result.orderId)}`;
+        $("#upi-pay").href = upi;
+        $("#upi-pay").textContent = `Pay ${money(result.total)} with UPI`;
+        $("#payment-order-summary").textContent = `Order ${result.orderId} · Amount ${money(result.total)} · Stock reserved pending payment`;
+        renderCart();
+      } catch(err) { toast(err.message,true); }
+    });
+    $("#payment-reference-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!state.pendingOrderId) return toast("Create an order first.",true);
+      try {
+        await call("submitPaymentReference",{orderId:state.pendingOrderId,utr:$("#checkout-utr").value.trim()});
+        const orderId = state.pendingOrderId;
+        state.pendingOrderId = null; state.cart = []; saveCart(); closeModal("cart-modal"); changeView("customer"); showCustomerTab("orders");
+        toast(`Order ${orderId} sent for payment verification.`);
+      } catch(err) { toast(err.message,true); }
+    });
+    $("#product-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      try {
+        await call("saveProduct",{productId:$("#product-id").value || null,name:$("#product-name").value.trim(),brand:$("#product-brand").value.trim(),category:$("#product-category").value.trim(),fabric:$("#product-fabric").value.trim(),price:Number($("#product-price").value),stock:Number($("#product-stock").value),image:$("#product-image").value.trim(),description:$("#product-description").value.trim(),sizes:["S","M","L","XL"]});
+        $("#product-form").reset(); $("#product-id").value = ""; $("#product-form-title").textContent = "Add a product"; toast("Product published.");
+      } catch(err) { toast(err.message,true); }
+    });
+    $("#product-clear").addEventListener("click", () => { $("#product-form").reset(); $("#product-id").value = ""; $("#product-form-title").textContent = "Add a product"; });
+
+    db.ref("products").on("value", snap => {
+      state.products = Object.entries(snap.val() || {}).map(([id,p]) => ({...p,id}));
+      renderProducts(); if (state.isAdmin) renderAdminProducts(); $("#sync-state").textContent = "Live catalog connected";
+    }, err => { $("#sync-state").textContent = "Catalog unavailable"; toast("Could not load catalog: " + err.message,true); });
+    auth.onAuthStateChanged(async user => {
+      const requestedAdmin = location.hash === "#admin";
+      stopListeners(); state.user = user; state.isAdmin = false;
+      $("#orders-button").hidden = !user;
+      $("#account-button").textContent = user ? (user.displayName || "Account") : "Login / Account";
+      if (!user) { $("#customer-view").hidden = true; $("#admin-view").hidden = true; changeView("store"); return; }
+      $("#customer-email").textContent = user.email + (user.emailVerified ? " · verified" : " · email verification required");
+      startCustomerListeners(user); changeView("store");
+      try {
+        const role = await call("getMyRole");
+        state.isAdmin = role.isAdmin === true;
+        $("#account-button").textContent = state.isAdmin ? "Seller Hub" : (user.displayName || "Account");
+        if (state.isAdmin && requestedAdmin) { changeView("admin"); startAdminListeners(); }
+      } catch(err) { toast("Role check failed: " + err.message,true); }
+    });
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#admin" && state.isAdmin) { changeView("admin"); startAdminListeners(); }
+      else if (location.hash === "#admin" && !state.isAdmin) { history.replaceState(null,"",location.pathname); toast("Seller access is restricted.",true); }
+    });
+    saveCart(); renderProducts();
   </script>
 </body>
 </html>

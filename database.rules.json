@@ -1,0 +1,36 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "products": {
+      ".read": true,
+      ".write": false
+    },
+    "profiles": {
+      ".read": "auth != null && root.child('adminUids').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('adminUids').child(auth.uid).val() === true)",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name', 'email'])",
+        "name": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "email": { ".validate": "newData.isString() && newData.val().length <= 254" },
+        "phone": { ".validate": "newData.isString() && newData.val().matches(/^[6-9][0-9]{9}$/)" },
+        "whatsapp": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^[6-9][0-9]{9}$/))" },
+        "address": { ".validate": "newData.isString() && newData.val().length <= 500" },
+        "pincode": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^[0-9]{6}$/))" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "updatedAt": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "orders": {
+      ".read": "auth != null && (root.child('adminUids').child(auth.uid).val() === true || (query.orderByChild === 'customerUid' && query.equalTo === auth.uid))",
+      ".write": false,
+      ".indexOn": ["customerUid"]
+    },
+    "adminUids": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
