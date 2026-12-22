@@ -3,7 +3,7 @@
   "private": true,
   "description": "Trusted server-side order and seller operations for Raj Mahal Dalsingsarai",
   "engines": {
-    "node": "20"
+    "node": "22"
   },
   "main": "index.js",
   "dependencies": {

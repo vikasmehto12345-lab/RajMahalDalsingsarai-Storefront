@@ -1,0 +1,62 @@
+name: Deploy Raj Mahal to Firebase
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify deployment configuration
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          APP_CHECK_SITE_KEY: ${{ vars.APP_CHECK_SITE_KEY }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::Add the FIREBASE_SERVICE_ACCOUNT repository secret before deploying."
+            exit 1
+          fi
+          if [ -z "$APP_CHECK_SITE_KEY" ]; then
+            echo "::error::Add the APP_CHECK_SITE_KEY repository variable before deploying."
+            exit 1
+          fi
+          node -e "JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)"
+          node -e "const fs=require('node:fs');const p='index.html';const s=fs.readFileSync(p,'utf8');if(!s.includes('SET_RECAPTCHA_V3_SITE_KEY'))throw new Error('App Check placeholder not found');fs.writeFileSync(p,s.replaceAll('SET_RECAPTCHA_V3_SITE_KEY',process.env.APP_CHECK_SITE_KEY))"
+          node -e "const fs=require('node:fs');const p=JSON.parse(fs.readFileSync('.firebaserc','utf8'));if(p.projects.default!=='rajmahaldalsingsarai')throw new Error('Unexpected Firebase project')"
+
+      - name: Authenticate to Google Cloud
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          node -e "require('node:fs').writeFileSync(process.env.RUNNER_TEMP + '/firebase-service-account.json', process.env.FIREBASE_SERVICE_ACCOUNT, {mode: 0o600})"
+
+      - name: Install function dependencies
+        run: npm --prefix functions install --no-audit --no-fund
+
+      - name: Deploy Firebase Hosting, database rules, and functions
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
+        run: |
+          npx --yes firebase-tools deploy \
+            --project rajmahaldalsingsarai \
+            --only hosting,database,functions \
+            --non-interactive
+
+      - name: Remove temporary credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-service-account.json"
